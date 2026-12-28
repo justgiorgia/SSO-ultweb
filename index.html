@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SSO ULTWEB | Your Ultimate Star Stable Companion</title>
+
+<style>
+:root {
+  --purple: #573675;
+  --pink: #df5299;
+  --lavender: #eee4f6;
+  --cream: #fffaf2;
+  --text: #382b47;
+  --gold: #f8d37c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  background: var(--cream);
+  color: var(--text);
+}
+
+button, input { font: inherit; }
+
+button { cursor: pointer; }
+
+button:focus-visible, input:focus-visible {
+  outline: 3px solid var(--pink);
+  outline-offset: 3px;
+}
+
+header {
+  background: white;
+  padding: 18px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #e6d8ed;
+}
+
+.logo {
+  color: var(--purple);
+  font-size: 23px;
+  font-weight: 900;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+nav button {
+  background: transparent;
+  border: none;
+  padding: 10px;
+  border-radius: 20px;
+  color: var(--purple);
+  font-weight: bold;
+}
+
+nav button:hover, nav button.active {
+  background: var(--lavender);
+}
+
+.page { display: none; }
+
+.page.active { display: block; }
+
+.hero {
+  background: linear-gradient(120deg, #f7e6f3, #fff9ee, #e9ddf5);
+  text-align: center;
+  padding: 75px 20px;
+}
+
+h1 {
+  font-size: clamp(32px, 5vw, 55px);
+  color: var(--purple);
+  margin: 12px 0;
+}
+
+h2 { color: var(--purple); }
+
+.hero p {
+  max-width: 600px;
+  margin: 20px auto;
+  font-size: 18px;
+}
+
+.btn {
+  background: var(--pink);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 13px 22px;
+  font-weight: bold;
+  margin: 5px;
+}
+
+.btn:hover { filter: brightness(.93); }
+
+.container {
+  max-width: 1150px;
+  margin: auto;
+  padding: 35px 20px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  border: 1px solid #e9ddec;
+  box-shadow: 0 8px 25px #57367512;
+}
+
+.card h3 {
+  color: var(--purple);
+  margin-top: 0;
+}
+
+.card p { color: #70647b; }
+
+.card button {
+  background: var(--lavender);
+  border: none;
+  border-radius: 15px;
+  padding: 10px 15px;
+  color: var(--purple);
+  font-weight: bold;
+}
+
+.page-heading {
+  background: linear-gradient(110deg, #f2e6f6, #fff8ed);
+  padding: 45px 7%;
+}
+
+.page-heading h1 { font-size: 36px; }
+
+input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d9c8e1;
+  border-radius: 12px;
+  margin: 7px 0 15px;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  color: var(--purple);
+}
+
+.empty {
+  padding: 35px;
+  border: 2px dashed #d8c5e2;
+  border-radius: 18px;
+  text-align: center;
+  background: white;
+  color: #756782;
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.result {
+  background: var(--lavender);
+  border-radius: 12px;
+  padding: 15px;
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+.entry {
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+  overflow-wrap: anywhere;
+}
+
+.entry button {
+  float: right;
+  border: none;
+  border-radius: 10px;
+  padding: 5px 10px;
+  background: #fce4f1;
+}
+
+footer {
+  background: var(--purple);
+  color: white;
+  text-align: center;
+  padding: 35px 20px;
+  margin-top: 50px;
+}
+
+footer p { font-size: 13px; }
+
+@media (max-width: 800px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .tools { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 550px) {
+  .grid { grid-template-columns: 1fr; }
+  header { justify-content: center; }
+  nav { justify-content: center; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">✦ SSO ULTWEB</div>
+  <nav aria-label="Main navigation">
+    <button onclick="showPage('home')">Home</button>
+    <button onclick="showPage('horses')">Horses</button>
+    <button onclick="showPage('codes')">Codes</button>
+    <button onclick="showPage('outfits')">Outfits</button>
+    <button onclick="showPage('items')">Items</button>
+    <button onclick="showPage('guides')">Guides</button>
+    <button onclick="showPage('tools')">✨ Tools</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- HOMEPAGE -->
+<section id="home" class="page active">
+
+  <div class="hero">
+    <p>✦ YOUR JORVIK COMPANION ✦</p>
+    <h1>Welcome to SSO ULTWEB!</h1>
+    <p>
+      Your Ultimate Star Stable Companion.
+      Discover resources, organize your dream stable,
+      and make every adventure easier.
+    </p>
+
+    <button class="btn" onclick="showPage('horses')">
+      Explore Resources
+    </button>
+
+    <button class="btn" onclick="showPage('tools')">
+      Useful Tools ✨
+    </button>
+  </div>
+
+  <div class="container">
+    <h2>What are you looking for?</h2>
+
+    <div class="grid">
+
+      <div class="card">
+        <h3>🐴 Horse Database</h3>
+        <p>Discover breeds, coats, prices and locations.</p>
+        <button onclick="showPage('horses')">Explore →</button>
+      </div>
+
+      <div class="card">
+        <h3>🎟️ Redeem Codes</h3>
+        <p>Find verified Star Stable codes and rewards.</p>
+        <button onclick="showPage('codes')">Explore →</button>
+      </div>
+
+      <div class="card">
+        <h3>👗 Outfit Inspiration</h3>
+        <p>Find beautiful outfit combinations.</p>
+        <button onclick="showPage('outfits')">Explore →</button>
+      </div>
+
+      <div class="card">
+        <h3>🛍️ Items & Pets</h3>
+        <p>Browse clothing, tack, accessories and pets.</p>
+        <button onclick="showPage('items')">Explore →</button>
+      </div>
+
+      <div class="card">
+        <h3>🗺️ Jorvik Guides</h3>
+        <p>Find helpful guides for your adventures.</p>
+        <button onclick="showPage('guides')">Explore →</button>
+      </div>
+
+      <div class="card">
+        <h3>✨ Useful Tools</h3>
+        <p>Manage your wishlist, coins and checklists.</p>
+        <button onclick="showPage('tools')">Explore →</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- HORSE DATABASE -->
+<section id="horses" class="page">
+
+  <div class="page-heading">
+    <h1>🐴 Horse Database</h1>
+    <p>Discover the horses of Jorvik.</p>
+  </div>
+
+  <div class="container">
+
+    <label for="horseSearch">Search horses</label>
+    <input
+      id="horseSearch"
+      placeholder="Search by breed or coat..."
+      oninput="renderHorses()"
+    >
+
+    <div id="horseResults"></div>
+
+  </div>
+</section>
+
+<!-- CODES -->
+<section id="codes" class="page">
+
+  <div class="page-heading">
+    <h1>🎟️ Redeem Codes</h1>
+    <p>Find Star Stable rewards.</p>
+  </div>
+
+  <div class="container">
+
+    <label for="codeSearch">Search codes</label>
+    <input
+      id="codeSearch"
+      placeholder="Search codes..."
+      oninput="renderCodes()"
+    >
+
+    <div id="codeResults"></div>
+
+  </div>
+</section>
+
+<!-- OUTFITS -->
+<section id="outfits" class="page">
+
+  <div class="page-heading">
+    <h1>👗 Outfit Inspiration</h1>
+    <p>Find your next favorite look!</p>
+  </div>
+
+  <div class="container">
+    <div class="empty">
+      <h2>Outfit Gallery ♡</h2>
+      <p>
+        Real in-game outfit screenshots and
+        credited community creations will appear here.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ITEMS -->
+<section id="items" class="page">
+
+  <div class="page-heading">
+    <h1>🛍️ Items & Pets</h1>
+    <p>Everything for you and your horse.</p>
+  </div>
+
+  <div class="container grid">
+
+    <div class="card">
+      <h3>👕 Clothing</h3>
+      <p>Browse character clothing and accessories.</p>
+      <p>Database coming soon!</p>
+    </div>
+
+    <div class="card">
+      <h3>🎀 Horse Tack</h3>
+      <p>Discover saddles, bridles and saddle pads.</p>
+      <p>Database coming soon!</p>
+    </div>
+
+    <div class="card">
+      <h3>🧸 Pets</h3>
+      <p>Find companions for your adventures.</p>
+      <p>Database coming soon!</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- GUIDES -->
+<section id="guides" class="page">
+
+  <div class="page-heading">
+    <h1>🗺️ Jorvik Guides</h1>
+    <p>Helpful resources for your adventures.</p>
+  </div>
+
+  <div class="container">
+
+    <div class="card">
+      <h3>📍 Quest & Collectible Guides</h3>
+      <p>Verified guides will be added here.</p>
+    </div>
+
+    <br>
+
+    <div class="card">
+      <h3>⭐ Latest Game Updates</h3>
+      <p>
+        Visit the
+        <a href="https://www.starstable.com/"
+           target="_blank"
+           rel="noopener noreferrer">
+          official Star Stable website
+        </a>
+        for the latest announcements.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- USEFUL TOOLS -->
+<section id="tools" class="page">
+
+  <div class="page-heading">
+    <h1>✨ Useful Tools</h1>
+    <p>Little helpers for your Jorvik adventures.</p>
+  </div>
+
+  <div class="container tools">
+
+    <!-- DREAM STABLE -->
+    <div class="card">
+
+      <h3>🐴 Dream Stable</h3>
+      <p>Create your personal horse wishlist.</p>
+
+      <form id="wishForm">
+        <label for="horseName">Horse name or breed</label>
+        <input id="horseName" maxlength="70" required>
+
+        <label for="horsePrice">Price in Star Coins</label>
+        <input
+          id="horsePrice"
+          type="number"
+          min="0"
+          max="1000000"
+          step="1"
+          required
+        >
+
+        <button class="btn" type="submit">Add Horse</button>
+      </form>
+
+      <div id="wishlist"></div>
+
+      <div class="result" id="wishlistTotal">
+        Wishlist total: 0 SC
+      </div>
+
+    </div>
+
+    <!-- COIN CALCULATOR -->
+    <div class="card">
+
+      <h3>💰 Star Coin Calculator</h3>
+      <p>Calculate how many more coins you need.</p>
+
+      <label for="currentCoins">Your current Star Coins</label>
+      <input
+        id="currentCoins"
+        type="number"
+        min="0"
+        max="100000000"
+        value="0"
+        oninput="calculateCoins()"
+      >
+
+      <div class="result" id="coinResult">
+        Add horses to your wishlist to begin.
+      </div>
+
+    </div>
+
+    <!-- CODE TRACKER -->
+    <div class="card">
+
+      <h3>🎟️ Personal Code Tracker</h3>
+      <p>Keep track of codes you've tried.</p>
+
+      <form id="codeForm">
+        <label for="personalCode">Enter a code</label>
+        <input id="personalCode" maxlength="60" required>
+        <button class="btn" type="submit">Save Code</button>
+      </form>
+
+      <div id="personalCodes"></div>
+
+    </div>
+
+    <!-- CHECKLIST -->
+    <div class="card">
+
+      <h3>✅ Adventure Checklist</h3>
+      <p>Organize your daily activities.</p>
+
+      <div id="checklist"></div>
+
+      <button class="btn" onclick="resetChecklist()">
+        Reset Checklist
+      </button>
+
+    </div>
+
+  </div>
+
+  <div class="container">
+    <p>
+      <strong>Privacy:</strong>
+      Your tool entries are saved only in this browser.
+      They do not sync between devices.
+    </p>
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  <h3>✦ SSO ULTWEB</h3>
+  <p>Your Ultimate Star Stable Companion</p>
+  <p>
+    Independent fan-made website.
+    Not affiliated with or endorsed by
+    Star Stable Entertainment.
+  </p>
+</footer>
+
+<script>
+// NAVIGATION
+function showPage(pageId) {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  const page = document.getElementById(pageId);
+
+  if (!page || !page.classList.contains("page")) {
+    pageId = "home";
+  }
+
+  document.getElementById(pageId).classList.add("active");
+
+  document.querySelectorAll("nav button").forEach(button => {
+    button.classList.remove("active");
+  });
+
+  const names = [
+    "home", "horses", "codes", "outfits",
+    "items", "guides", "tools"
+  ];
+
+  const index = names.indexOf(pageId);
+
+  if (index >= 0) {
+    document.querySelectorAll("nav button")[index]
+      .classList.add("active");
+  }
+
+  location.hash = pageId;
+  window.scrollTo(0, 0);
+}
+
+window.addEventListener("hashchange", () => {
+  const page = location.hash.slice(1) || "home";
+  showPage(page);
+});
+
+// SAFE TEXT DISPLAY
+function escapeHTML(text) {
+  return String(text).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+// VERIFIED GAME DATA
+// We will add authentic entries here later.
+// No fictional horses or made-up codes.
+
+const horses = [];
+const codes = [];
+
+function renderHorses() {
+  const search = document.getElementById("horseSearch")
+    .value.toLowerCase();
+
+  const results = horses.filter(horse =>
+    (horse.breed + " " + horse.coat)
+      .toLowerCase()
+      .includes(search)
+  );
+
+  const container = document.getElementById("horseResults");
+
+  if (results.length === 0) {
+    container.innerHTML = `
+      <div class="empty">
+        <h3>🐴 No verified horses yet</h3>
+        <p>
+          Authentic horse entries and screenshots
+          will be added soon!
+        </p>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = results.map(horse => `
+    <div class="card">
+      <h3>${escapeHTML(horse.breed)}</h3>
+      <p>Coat: ${escapeHTML(horse.coat)}</p>
+      <p>Price: ${escapeHTML(horse.price)} SC</p>
+      <p>Location: ${escapeHTML(horse.location)}</p>
+    </div>
+  `).join("");
+}
+
+function renderCodes() {
+  const search = document.getElementById("codeSearch")
+    .value.toLowerCase();
+
+  const results = codes.filter(item =>
+    item.code.toLowerCase().includes(search)
+  );
+
+  const container = document.getElementById("codeResults");
+
+  if (results.length === 0) {
+    container.innerHTML = `
+      <div class="empty">
+        <h3>🎟️ No verified codes yet</h3>
+        <p>Checked redeem codes will appear here.</p>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = results.map(item => `
+    <div class="card">
+      <h3>${escapeHTML(item.code)}</h3>
+      <p>${escapeHTML(item.reward)}</p>
+    </div>
+  `).join("");
+}
+
+// LOCAL STORAGE HELPERS
+function loadData(key) {
+  try {
+    const data = JSON.parse(localStorage.getItem(key));
+    return Array.isArray(data) ? data : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveData(key, data) {
+  try {
+    localStorage.setItem(key, JSON.stringify(data));
+  } catch {
+    alert("Browser storage is unavailable.");
+  }
+}
+
+// DREAM STABLE
+let wishlist = loadData("ultweb-wishlist").filter(item =>
+  item &&
+  typeof item.name === "string" &&
+  Number.isSafeInteger(item.price) &&
+  item.price >= 0 &&
+  item.price <= 1000000
+);
+
+document.getElementById("wishForm").addEventListener(
+  "submit",
+  event => {
+    event.preventDefault();
+
+    const name = document.getElementById("horseName")
+      .value.trim();
+
+    const price = Number(
+      document.getElementById("horsePrice").value
+    );
+
+    if (
+      !name ||
+      !Number.isSafeInteger(price) ||
+      price < 0 ||
+      price > 1000000 ||
+      wishlist.length >= 100
+    ) {
+      alert("Enter a valid name and price.");
+      return;
+    }
+
+    wishlist.push({ name, price });
+
+    saveData("ultweb-wishlist", wishlist);
+
+    event.target.reset();
+    renderWishlist();
+  }
+);
+
+function renderWishlist() {
+  const container = document.getElementById("wishlist");
+  container.innerHTML = "";
+
+  wishlist.forEach((horse, index) => {
+    const entry = document.createElement("div");
+    entry.className = "entry";
+
+    const text = document.createElement("span");
+    text.textContent =
+      `${horse.name} (${horse.price.toLocaleString()} SC)`;
+
+    const remove = document.createElement("button");
+    remove.textContent = "Remove";
+
+    remove.onclick = () => {
+      wishlist.splice(index, 1);
+      saveData("ultweb-wishlist", wishlist);
+      renderWishlist();
+    };
+
+    entry.append(text, remove);
+    container.appendChild(entry);
+  });
+
+  const total = wishlist.reduce(
+    (sum, horse) => sum + horse.price,
+    0
+  );
+
+  document.getElementById("wishlistTotal").textContent =
+    `Wishlist total: ${total.toLocaleString()} SC`;
+
+  calculateCoins();
+}
+
+// STAR COIN CALCULATOR
+function calculateCoins() {
+  const total = wishlist.reduce(
+    (sum, horse) => sum + horse.price,
+    0
+  );
+
+  const raw = Number(
+    document.getElementById("currentCoins").value
+  );
+
+  const current = Number.isFinite(raw)
+    ? Math.max(0, Math.min(100000000, Math.floor(raw)))
+    : 0;
+
+  const missing = Math.max(0, total - current);
+
+  const result = document.getElementById("coinResult");
+
+  if (total === 0) {
+    result.textContent =
+      "Add horses to your wishlist to begin.";
+  } else if (missing === 0) {
+    result.textContent =
+      "✨ You have enough Star Coins!";
+  } else {
+    result.textContent =
+      `You need ${missing.toLocaleString()} more Star Coins.`;
+  }
+}
+
+// PERSONAL CODE TRACKER
+let personalCodes = loadData("ultweb-codes").filter(item =>
+  item && typeof item.code === "string"
+);
+
+document.getElementById("codeForm").addEventListener(
+  "submit",
+  event => {
+    event.preventDefault();
+
+    const code = document.getElementById("personalCode")
+      .value.trim().toUpperCase();
+
+    if (!code || personalCodes.length >= 100) return;
+
+    if (personalCodes.some(item => item.code === code)) {
+      alert("You've already saved this code!");
+      return;
+    }
+
+    personalCodes.push({
+      code,
+      used: false
+    });
+
+    saveData("ultweb-codes", personalCodes);
+
+    event.target.reset();
+    renderPersonalCodes();
+  }
+);
+
+function renderPersonalCodes() {
+  const container = document.getElementById("personalCodes");
+  container.innerHTML = "";
+
+  personalCodes.forEach((item, index) => {
+    const entry = document.createElement("div");
+    entry.className = "entry";
+
+    const label = document.createElement("span");
+    label.textContent =
+      `${item.code} ${item.used ? "✅ Tried" : "○ Not marked"}`;
+
+    const toggle = document.createElement("button");
+    toggle.textContent = item.used ? "Unmark" : "Mark tried";
+
+    toggle.onclick = () => {
+      personalCodes[index].used = !personalCodes[index].used;
+      saveData("ultweb-codes", personalCodes);
+      renderPersonalCodes();
+    };
+
+    entry.append(label, toggle);
+    container.appendChild(entry);
+  });
+}
+
+// ADVENTURE CHECKLIST
+const tasks = [
+  "🐴 Take care of your horses",
+  "⭐ Check your daily activities",
+  "💰 Review your Star Coin goals",
+  "🗺️ Plan your next Jorvik adventure"
+];
+
+let completedTasks = loadData("ultweb-checklist");
+
+function renderChecklist() {
+  const container = document.getElementById("checklist");
+  container.innerHTML = "";
+
+  tasks.forEach((task, index) => {
+    const label = document.createElement("label");
+    label.style.margin = "15px 0";
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.style.width = "auto";
+    checkbox.style.marginRight = "10px";
+    checkbox.checked = completedTasks.includes(index);
+
+    checkbox.onchange = () => {
+      if (checkbox.checked) {
+        completedTasks = [...new Set([...completedTasks, index])];
+      } else {
+        completedTasks = completedTasks.filter(
+          value => value !== index
+        );
+      }
+
+      saveData("ultweb-checklist", completedTasks);
+    };
+
+    label.append(checkbox, document.createTextNode(task));
+    container.appendChild(label);
+  });
+}
+
+function resetChecklist() {
+  completedTasks = [];
+  saveData("ultweb-checklist", completedTasks);
+  renderChecklist();
+}
+
+// START WEBSITE
+renderHorses();
+renderCodes();
+renderWishlist();
+renderPersonalCodes();
+renderChecklist();
+showPage(location.hash.slice(1) || "home");
+</script>
+
+</body>
+</html>
